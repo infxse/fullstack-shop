@@ -1,0 +1,12 @@
+!.env.example
+*.user
+.DS_Store
+.astro/
+.env
+.env.*
+.idea/
+.vs/
+bin/
+dist/
+node_modules/
+obj/
