@@ -39,7 +39,7 @@ A small online shop built as a portfolio project: **ASP.NET Core 10 Web API** ba
 
 ```bash
 docker compose up -d db          # PostgreSQL
-cd api && dotnet run             # http://localhost:5000
+cd api && dotnet run             # http://localhost:5106
 cd web && npm install && npm run dev   # http://localhost:4321
 ```
 
