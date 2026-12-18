@@ -1,11 +1,29 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Everything between the --- fences runs on the SERVER (Node), never in the browser.
+// `npm run dev`: runs on every page request. `npm run build`: runs once, at build time.
+// So this fetch is server-to-server: the browser only ever receives the finished HTML.
+
+// Non-PUBLIC_ env vars are server-only in Astro. Set API_URL when deploying; the fallback
+// is the http port from api/Properties/launchSettings.json.
+const apiUrl = import.meta.env.API_URL ?? 'http://localhost:5106';
+
+let status: string;
+try {
+	const res = await fetch(`${apiUrl}/api/health`); // HTTP GET → HealthController.Get()
+	if (!res.ok) throw new Error(`HTTP ${res.status}`);
+	const data: { status: string } = await res.json(); // same shape the C# code returns
+	status = data.status;
+} catch (err) {
+	// API not running (or erroring): show a message instead of crashing the page.
+	status = `API unreachable (${err instanceof Error ? err.message : err})`;
+}
 ---
 
 <Layout>
-	<Welcome />
+	<main>
+		<h1>Fullstack Shop</h1>
+		<p>API health: <strong>{status}</strong></p>
+	</main>
 </Layout>
