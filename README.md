@@ -43,6 +43,8 @@ cd api && dotnet run             # http://localhost:5106
 cd web && npm install && npm run dev   # http://localhost:4321
 ```
 
+Or with [just](https://github.com/casey/just): `just install`, then `just dev` starts all three. `just` lists every command.
+
 ## Learned from
 
 - .NET Web API Zero to Hero (codewithmukesh): https://codewithmukesh.com/courses/dotnet-webapi-zero-to-hero/
