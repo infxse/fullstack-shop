@@ -3,6 +3,9 @@
 # Liest .env (POSTGRES_USER, …) für db-shell; fehlt die Datei, passiert nichts.
 set dotenv-load
 
+# Windows hat kein `sh`: dort laufen die Rezepte in PowerShell 7
+set windows-shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
+
 api_url := "http://localhost:5106"
 
 # Alle Befehle anzeigen
@@ -60,4 +63,4 @@ db-logs:
 
 # psql-Konsole in der Datenbank öffnen (braucht .env, siehe Issue #2)
 db-shell:
-    docker exec -it fullstack-shop-db psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+    docker exec -it fullstack-shop-db psql -U {{env('POSTGRES_USER')}} -d {{env('POSTGRES_DB')}}
